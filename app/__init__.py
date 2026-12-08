@@ -1,0 +1,1 @@
+"""SplitCheck application package."""
