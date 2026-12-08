@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample check | SplitCheck</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <h1>Sample restaurant check</h1>
+  <p class="sub">A made-up check with a QR code on it. Scan the code with a phone camera and
+    SplitCheck opens with every item already filled in.</p>
+
+  <div class="card receipt">
+    <div id="lines"></div>
+  </div>
+
+  <div class="card qr">
+    <h2>Scan to split</h2>
+    <img src="/api/demo-receipt/qr.svg" alt="QR code for this check">
+    <p class="hint">On this device instead? <a id="open" href="/">Open the check here</a>.</p>
+  </div>
+</main>
+<script src="/static/money.js"></script>
+<script>
+  api("GET", "/api/demo-receipt").then((receipt) => {
+    const lines = document.getElementById("lines");
+    const add = (left, right) => {
+      const line = el("div", undefined, "line");
+      line.append(el("span", left), el("span", right));
+      lines.append(line);
+    };
+    add(receipt.t, "");
+    for (const [name, cents] of receipt.i) add(name, formatCents(cents));
+    add("Tax", formatCents(receipt.x));
+    document.getElementById("open").href = "/?d=" + receipt.d;
+  });
+</script>
+</body>
+</html>

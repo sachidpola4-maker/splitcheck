@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SplitCheck</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <h1><span id="title">Loading...</span> <span class="badge" id="status"></span></h1>
+  <p class="sub" id="summary"></p>
+
+  <!-- Step 1: say who you are -->
+  <div class="card" id="join-card" hidden>
+    <h2>Join this bill</h2>
+    <form id="join-form" class="grid">
+      <input type="text" id="name" placeholder="Your name" maxlength="40" required>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+
+  <!-- Step 2: tick what you had -->
+  <div class="card">
+    <h2 id="items-heading">Items</h2>
+    <ul class="list" id="items"></ul>
+    <div class="totals"><span>Subtotal</span><b id="subtotal"></b></div>
+    <div class="totals"><span>Tax</span><b id="tax"></b></div>
+    <div class="totals"><span>Tip</span><b id="tip"></b></div>
+    <div class="totals"><span>Total</span><b id="total"></b></div>
+    <p class="hint" id="items-hint"></p>
+  </div>
+
+  <!-- Step 3: what everyone owes, and paying -->
+  <div class="card">
+    <h2>Who owes what</h2>
+    <ul class="list" id="people"></ul>
+    <button class="wide" id="lock" hidden>Lock bill and send requests</button>
+    <p class="message" id="message"></p>
+  </div>
+
+  <div class="card qr" id="qr-card">
+    <h2>Invite friends</h2>
+    <img id="qr" alt="QR code to join this bill">
+    <div class="url" id="url"></div>
+  </div>
+</main>
+<script src="/static/money.js"></script>
+<script src="/static/bill.js"></script>
+</body>
+</html>
