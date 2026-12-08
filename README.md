@@ -9,6 +9,12 @@ charged, and a pretend card network approves or declines test numbers.
 
 **Stack:** Python, FastAPI, SQLite, JavaScript, HTML, CSS, pytest
 
+## Screenshots
+
+| Claiming items | Paying requests |
+| --- | --- |
+| <img src="docs/claim-items.png" width="300" alt="Bill page on a phone: items with checkboxes, each person's share, and a QR code to invite friends"> | <img src="docs/pay-requests.png" width="300" alt="Locked bill on a phone: one person has paid and one has a Pay button"> |
+
 ## How it works
 
 1. **Create a bill.** Type the items, tax, and tip. Or scan the QR code on a
